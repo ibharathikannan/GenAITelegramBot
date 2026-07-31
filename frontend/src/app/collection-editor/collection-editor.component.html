@@ -1,0 +1,51 @@
+<section class="collection">
+  <div class="header">
+    <h2>{{ title }}</h2>
+  </div>
+
+  @for (item of items; track item.id) {
+    <div class="card">
+      @for (field of fields; track field.key) {
+        <label>
+          {{ field.label }}
+          @if (field.type === 'textarea') {
+            <textarea rows="3" [(ngModel)]="item[field.key]" name="{{ field.key }}-{{ item.id }}"></textarea>
+          } @else {
+            <input type="text" [(ngModel)]="item[field.key]" name="{{ field.key }}-{{ item.id }}" />
+          }
+        </label>
+      }
+      <div class="card-actions">
+        <button (click)="saveItem(item)">Save</button>
+        <button class="danger" (click)="deleteItem(item)">Delete</button>
+        @if (item.id && itemStatus[item.id]) {
+          <span class="status" [class.error]="itemStatus[item.id]!.startsWith('Failed')">
+            {{ itemStatus[item.id] }}
+          </span>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="card new-card">
+    <h3>Add {{ title }}</h3>
+    @for (field of fields; track field.key) {
+      <label>
+        {{ field.label }}
+        @if (field.type === 'textarea') {
+          <textarea rows="3" [(ngModel)]="draft[field.key]" name="new-{{ field.key }}"></textarea>
+        } @else {
+          <input type="text" [(ngModel)]="draft[field.key]" name="new-{{ field.key }}" />
+        }
+      </label>
+    }
+    <div class="card-actions">
+      <button (click)="addItem()">Add</button>
+      @if (itemStatus['new']) {
+        <span class="status" [class.error]="itemStatus['new'].startsWith('Failed')">
+          {{ itemStatus['new'] }}
+        </span>
+      }
+    </div>
+  </div>
+</section>

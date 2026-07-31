@@ -1,0 +1,47 @@
+<section class="card">
+  <h2>Profile</h2>
+
+  <label>
+    Name
+    <input type="text" [(ngModel)]="profile.name" name="name" />
+  </label>
+
+  <label>
+    Title
+    <input type="text" [(ngModel)]="profile.title" name="title" />
+  </label>
+
+  <label>
+    Subtitle
+    <input type="text" [(ngModel)]="profile.subtitle" name="subtitle" />
+  </label>
+
+  <label>
+    Location
+    <input type="text" [(ngModel)]="profile.location" name="location" />
+  </label>
+
+  <label>
+    Tagline
+    <textarea rows="3" [(ngModel)]="profile.tagline" name="tagline"></textarea>
+  </label>
+
+  <label>
+    Email
+    <input type="email" [(ngModel)]="profile.contact.email" name="email" />
+  </label>
+
+  <label>
+    Phone
+    <input type="text" [(ngModel)]="profile.contact.phone" name="phone" />
+  </label>
+
+  <div class="actions">
+    <button (click)="save()" [disabled]="saving()">
+      {{ saving() ? 'Saving…' : 'Save Profile' }}
+    </button>
+    @if (savedMessage()) {
+      <span class="status" [class.error]="savedMessage().startsWith('Failed')">{{ savedMessage() }}</span>
+    }
+  </div>
+</section>

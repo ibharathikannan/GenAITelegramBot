@@ -1,0 +1,32 @@
+<div class="page">
+  <header>
+    <h1>Profile Admin</h1>
+    <nav>
+      <button [class.active]="activeTab() === 'profile'" (click)="setTab('profile')">Profile</button>
+      <button [class.active]="activeTab() === 'education'" (click)="setTab('education')">Education</button>
+      <button [class.active]="activeTab() === 'skills'" (click)="setTab('skills')">Skills</button>
+      <button [class.active]="activeTab() === 'services'" (click)="setTab('services')">Services</button>
+      <button [class.active]="activeTab() === 'projects'" (click)="setTab('projects')">Projects</button>
+    </nav>
+  </header>
+
+  <main>
+    @switch (activeTab()) {
+      @case ('profile') {
+        <app-profile-form />
+      }
+      @case ('education') {
+        <app-collection-editor apiPath="education" title="Education" [fields]="educationFields" />
+      }
+      @case ('skills') {
+        <app-collection-editor apiPath="skills" title="Skill" [fields]="skillFields" />
+      }
+      @case ('services') {
+        <app-collection-editor apiPath="services" title="Service" [fields]="serviceFields" />
+      }
+      @case ('projects') {
+        <app-collection-editor apiPath="projects" title="Project" [fields]="projectFields" />
+      }
+    }
+  </main>
+</div>

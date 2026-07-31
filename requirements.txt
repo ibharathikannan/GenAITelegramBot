@@ -1,0 +1,6 @@
+aiogram==2.23.1
+groq
+pymongo
+python-dotenv
+fastapi
+uvicorn[standard]
