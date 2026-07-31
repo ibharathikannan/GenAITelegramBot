@@ -134,15 +134,31 @@ same container — no separate `python main.py` needed.
 
 [.github/workflows/build-and-push-to-acr.yml](.github/workflows/build-and-push-to-acr.yml)
 builds the Docker image and pushes it to Azure Container Registry on every
-push to `main`, as `mlprojectdocker.azurecr.io/telegramchatbotmlproject:latest`
-— matching the same login-server and per-project image-name pattern used
-across this account's other ML/AI projects. Set these in the GitHub repo
-(Settings → Secrets and variables → Actions → Secrets):
+push to `main`. It's templated so the same workflow works for other
+projects — set these in the GitHub repo:
 
-| Secret          | Description                                     |
-| --------------- | ------------------------------------------------ |
-| `ACR_USERNAME`  | ACR admin username (or service principal ID)      |
-| `ACR_PASSWORD`  | ACR admin password (or service principal secret)  |
+**Secrets** (Settings → Secrets and variables → Actions → Secrets):
 
-To reuse this workflow for another project, edit the `login-server` and
-image name directly in the yaml.
+| Secret               | Description                                   |
+| -------------------- | ---------------------------------------------- |
+| `ACR_LOGIN_SERVER`    | e.g. `myregistry.azurecr.io`                   |
+| `ACR_USERNAME`        | ACR admin username (or service principal ID)   |
+| `ACR_PASSWORD`        | ACR admin password (or service principal secret)|
+
+**Variables** (Settings → Secrets and variables → Actions → Variables):
+
+| Variable      | Description                                                          |
+| ------------- | --------------------------------------------------------------------- |
+| `IMAGE_NAME`  | Optional. Defaults to the GitHub repository name if not set.          |
+
+The pushed image is tagged both `latest` and with the triggering commit SHA.
+
+## Run from terminal:
+
+docker build -t mlprojectdocker.azurecr.io/telegramchatbotmlproject:latest .
+
+docker login mlprojectdocker.azurecr.io
+
+docker push mlprojectdocker.azurecr.io/telegramchatbotmlproject:latest
+
+
